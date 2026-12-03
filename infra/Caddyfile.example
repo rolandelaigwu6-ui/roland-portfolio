@@ -1,0 +1,7 @@
+{$PUBLIC_HOST} {
+    request_body {
+        max_size 11MB
+    }
+    header Strict-Transport-Security "max-age=31536000"
+    reverse_proxy 127.0.0.1:3000
+}

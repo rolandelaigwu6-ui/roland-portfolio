@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "brand/re-brand-concept.png",
+      "purpose": "brand concept reference",
+      "placement": null,
+      "alt": "",
+      "caption": "",
+      "approved": false,
+      "reference_only": true
+    },
+    {
+      "path": "clients/andy-okoh-abounu1.jpeg",
+      "purpose": "client portrait candidate",
+      "placement": {
+        "resource": "clients",
+        "record": "Andy Okoh Abounu",
+        "field": "photo",
+        "slug": "andy-okoh-abounu-portfolio"
+      },
+      "alt": "",
+      "caption": "",
+      "approved": false
+    },
+    {
+      "path": "clients/andy-okoh-abounu2.jpeg",
+      "purpose": "client portrait candidate",
+      "placement": {
+        "resource": "clients",
+        "record": "Andy Okoh Abounu",
+        "field": "photo",
+        "slug": "andy-okoh-abounu-portfolio"
+      },
+      "alt": "Andy Okoh Abounu in a white sweater against a warm studio backdrop",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "clients/andy-okoh-abounu3.jpeg",
+      "purpose": "client portrait candidate",
+      "placement": {
+        "resource": "clients",
+        "record": "Andy Okoh Abounu",
+        "field": "photo",
+        "slug": "andy-okoh-abounu-portfolio"
+      },
+      "alt": "",
+      "caption": "",
+      "approved": false
+    },
+    {
+      "path": "profile/img1.jpeg",
+      "purpose": "profile portrait candidate",
+      "placement": {
+        "resource": "profile",
+        "field": "journey_photo"
+      },
+      "alt": "Roland Elaigwu outdoors in a cap and face covering",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "profile/img2.jpeg",
+      "purpose": "profile portrait candidate",
+      "placement": {
+        "resource": "profile",
+        "field": "portrait"
+      },
+      "alt": "Roland Elaigwu outdoors in a white shirt and tie",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "profile/img3.jpeg",
+      "purpose": "profile portrait candidate",
+      "placement": {
+        "resource": "profile",
+        "field": "biography_photo"
+      },
+      "alt": "Roland Elaigwu wearing headphones, seated indoors",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "profile/img4.jpeg",
+      "purpose": "profile portrait candidate",
+      "placement": {
+        "resource": "profile",
+        "field": "contact_photo"
+      },
+      "alt": "Roland Elaigwu seated beside a bookshelf",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "projects/nelson-alapa/Screenshot From 2026-12-02 22-27-05.png",
+      "purpose": "project evidence candidate",
+      "placement": {
+        "resource": "projects",
+        "slug": "nelson-alapa-website",
+        "field": "screenshots"
+      },
+      "alt": "Homepage of the Nelson Alapa website, with the main banner and portrait",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "projects/nelson-alapa/Screenshot From 2026-12-02 22-27-21.png",
+      "purpose": "project evidence candidate",
+      "placement": {
+        "resource": "projects",
+        "slug": "nelson-alapa-website",
+        "field": "screenshots"
+      },
+      "alt": "Nelson Alapa website footer with navigation and contact sections",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "projects/nelson-alapa/Screenshot From 2026-12-02 22-27-53.png",
+      "purpose": "project evidence candidate",
+      "placement": {
+        "resource": "projects",
+        "slug": "nelson-alapa-website",
+        "field": "screenshots"
+      },
+      "alt": "Nelson Alapa website community stories section",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "projects/nelson-alapa/Screenshot From 2026-12-02 22-32-18.png",
+      "purpose": "project evidence candidate",
+      "placement": {
+        "resource": "projects",
+        "slug": "nelson-alapa-website",
+        "field": "screenshots"
+      },
+      "alt": "About Nelson Alapa page with a portrait and biography sections",
+      "caption": "",
+      "approved": true
+    },
+    {
+      "path": "projects/vulnerability-scanner/Screenshot from 2026-12-03 13-17-41.png",
+      "purpose": "Private scanner development evidence",
+      "placement": {
+        "resource": "projects",
+        "slug": "web-vulnerability-scanner",
+        "field": "screenshots"
+      },
+      "alt": "",
+      "caption": "",
+      "approved": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[project]
+name = "re-portfolio-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic-settings",
+    "sqlalchemy>=2,<3",
+    "psycopg[binary]",
+    "alembic",
+    "argon2-cffi",
+    "cryptography",
+    "pyotp",
+    "pillow",
+    "python-multipart",
+    "cloudinary",
+    "email-validator",
+]
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

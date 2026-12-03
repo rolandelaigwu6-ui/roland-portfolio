@@ -1,0 +1,145 @@
+{
+  "profile": {
+    "name": "Roland Elaigwu",
+    "headline": "Software Engineer & Cybersecurity Professional",
+    "tagline": "Engineering the digital. Securing the future.",
+    "biography": [
+      "I enrolled at the New Vision Institution of Technology (NVIT), hoping to study cybersecurity. The cybersecurity slots had already been filled, so I chose Python programming and frontend development instead. I spent a year learning the foundations, but after completing my training I struggled to translate that knowledge into working projects. Without consistent practice, my confidence gradually faded. The ambition that had drawn me into technology began to disappear. For a time, technology felt like an unfinished chapter in my life.",
+      "In 2026, after a rigorous Piscine selection process, I was accepted into Learn2Earn. Under the 01-Edu curriculum, I spent six months programming in Go. Through practical challenges I developed computational thinking: breaking down problems, recognizing patterns and designing logical solutions. I was no longer simply learning syntax; I was learning how to think like an engineer.",
+      "When the curriculum transitioned to TalentNation, I returned to Python with a stronger foundation and a renewed sense of purpose. Today I pursue software engineering, specializing in frontend and backend development, alongside cybersecurity, particularly penetration testing and vulnerability assessment. I am also exploring AI engineering. My journey has taught me that progress is not always linear. I am still learning, building and evolving, but this time I understand what it takes to move forward."
+    ]
+  },
+  "skills": {
+    "Programming": [
+      "Python",
+      "Golang",
+      "JavaScript"
+    ],
+    "Frontend": [
+      "HTML",
+      "CSS",
+      "React",
+      "Next.js"
+    ],
+    "Backend": [
+      "FastAPI",
+      "Django"
+    ],
+    "Databases": [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite"
+    ],
+    "Cybersecurity": [
+      "Burp Suite",
+      "Nmap",
+      "Wireshark",
+      "Kali Linux"
+    ],
+    "Development": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Linux"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "web-vulnerability-scanner",
+      "title": "Web Vulnerability Scanner",
+      "type": "security",
+      "summary": "An independent working project designed to identify potential web application vulnerabilities and support authorized security assessments.",
+      "scope": "Web application vulnerability assessment",
+      "featured": true,
+      "status": "Working version — ongoing development",
+      "roadmap": [
+        "Expanded vulnerability detection capabilities",
+        "Improved detection accuracy",
+        "Reduction of false positives",
+        "Improved scanning performance",
+        "More structured security reports",
+        "Improved architecture and maintainability",
+        "Continued testing in authorized environments"
+      ]
+    },
+    {
+      "slug": "nelson-alapa-website",
+      "title": "Official Website Modernization",
+      "type": "client",
+      "summary": "An upgrade to an existing official website.",
+      "scope": "Website modernization",
+      "featured": true
+    },
+    {
+      "slug": "andy-okoh-abounu-portfolio",
+      "title": "Professional Portfolio Website",
+      "type": "client",
+      "summary": "A personal website designed to showcase a client’s professional identity and activities.",
+      "scope": "Professional portfolio website",
+      "featured": false
+    },
+    {
+      "slug": "fashion-collection-platform",
+      "title": "Fashion Collection Management Platform",
+      "type": "personal",
+      "summary": "An independent full-stack web application developed to explore digital fashion presentation and dynamic collection management.",
+      "scope": "The application features a public-facing fashion collection showcase and a separate administrative interface that allows new collection photographs and content to be uploaded and managed.",
+      "featured": false,
+      "approach": "The project demonstrates my understanding of full-stack development, content management, image handling and differentiated administrative and public interfaces."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "NVIT certification",
+      "type": "credential",
+      "description": "New Vision Institution of Technology"
+    },
+    {
+      "title": "Learn2Earn Piscine",
+      "type": "milestone",
+      "description": "Successfully completed the selection process."
+    },
+    {
+      "title": "Go training",
+      "type": "milestone",
+      "description": "Six months of programming under the 01-Edu curriculum."
+    },
+    {
+      "title": "TalentNation",
+      "type": "milestone",
+      "description": "Ongoing training."
+    },
+    {
+      "title": "AI engineering",
+      "type": "milestone",
+      "description": "Ongoing studies."
+    }
+  ],
+  "services": [
+    {
+      "title": "Frontend development",
+      "scope": "Responsive interfaces and accessible interaction",
+      "deliverables": "Interface implementation and responsive layouts"
+    },
+    {
+      "title": "Backend and API development",
+      "scope": "Server-side logic, APIs and data modeling",
+      "deliverables": "API endpoints and backend implementation"
+    },
+    {
+      "title": "Full-stack web applications",
+      "scope": "Integrated interfaces, APIs and persistence",
+      "deliverables": "Web application and its supporting services"
+    },
+    {
+      "title": "Website modernization",
+      "scope": "Improvements to an existing web experience",
+      "deliverables": "Agreed updates to the website"
+    },
+    {
+      "title": "Authorized security assessments",
+      "scope": "Penetration testing and vulnerability assessment within an approved scope",
+      "deliverables": "Findings and remediation guidance"
+    }
+  ]
+}

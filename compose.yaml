@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-re}
+      POSTGRES_USER: ${POSTGRES_USER:-re}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    environment:
+      APP_ENV: development
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgresql+psycopg://re:local-development-only@db:5432/re}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-}
+      MEDIA_PROVIDER: local
+      MEDIA_ROOT: /app/media-data
+    command:
+      - sh
+      - -ec
+      - |
+        /app/backend/.venv/bin/alembic upgrade head
+        /app/backend/.venv/bin/python -m app.services.seed
+        exec /app/backend/.venv/bin/uvicorn app.main:create_app --factory --host 0.0.0.0 --no-access-log
+    volumes:
+      - media:/app/media-data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: infra/frontend.Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:8000
+        PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres:
+  media:
