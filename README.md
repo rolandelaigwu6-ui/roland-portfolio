@@ -1,6 +1,39 @@
 # RE — Roland Elaigwu
 
-RE is a Next.js portfolio and a private Portfolio Studio backed by FastAPI and PostgreSQL. The [project architecture](ARCHITECTURE.md), [implementation status](IMPLEMENTATION_STATUS.md) and [deployment guide](infra/DEPLOYMENT.md) describe the route contract, verification and launch requirements.
+RE is my full-stack personal portfolio platform: a public website and a private Portfolio Studio for managing profile content, projects, experience, articles, media, and contact messages.
+
+## Project overview
+
+I built this as a full-stack application with a separate frontend, API, and relational database.
+
+- **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS
+- **Backend:** Python, FastAPI, Pydantic, SQLAlchemy, Alembic
+- **Database:** PostgreSQL
+- **Interface and motion:** Responsive layouts, GSAP, Motion, and React Three Fiber
+- **Operations:** Docker Compose configuration, environment-based settings, database migrations, and documented backup/recovery workflows
+
+## Engineering features
+
+- Public portfolio pages for profile, engineering, cybersecurity, projects, experience, achievements, services, journal, and contact.
+- Private administration area for managing portfolio content and media.
+- Authentication with multi-factor authentication, session controls, CSRF protections, rate limits, and audit logging.
+- Draft and publish workflows that keep unpublished content private.
+- Database-backed content and contact-message persistence.
+- Responsive behavior, keyboard interaction, reduced-motion support, and accessibility checks.
+
+## Verification and deployment status
+
+The repository's [implementation record](IMPLEMENTATION_STATUS.md) documents the development phases and local verification, including backend tests, frontend linting and type checking, production build checks, browser workflows, and accessibility checks.
+
+**Deployment is not claimed:** production activation remains pending owner approval and verified service credentials. Third-party media hosting also requires its production credentials.
+
+## Documentation
+
+- [Architecture and API contract](ARCHITECTURE.md)
+- [Implementation status and verification record](IMPLEMENTATION_STATUS.md)
+- [Roadmap and definition of done](ROADMAP.md)
+- [Deployment and operations guide](infra/DEPLOYMENT.md)
+- [Admin and publishing guide](ADMIN.md)
 
 ## Run locally
 
