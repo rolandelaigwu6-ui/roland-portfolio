@@ -6,10 +6,12 @@ from sqlalchemy import (
     CheckConstraint,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -185,9 +187,18 @@ class Editorial(Publishable):
 
 class Article(Editorial, Base):
     __tablename__ = "articles"
+    __table_args__ = (
+        Index(
+            "uq_articles_one_featured_published",
+            "featured",
+            unique=True,
+            postgresql_where=text("featured AND state = 'published'"),
+        ),
+    )
 
     blocks: Mapped[list[dict]] = mapped_column(JSONB, default=list)
     destinations: Mapped[list[str]] = mapped_column(JSONB, default=lambda: ["journal"])
+    featured: Mapped[bool] = mapped_column(Boolean, default=False)
     seo_title: Mapped[str | None] = mapped_column(String(180))
     seo_description: Mapped[str | None] = mapped_column(String(320))
 
@@ -209,6 +220,7 @@ class Research(Editorial, Base):
     methodology: Mapped[str] = mapped_column(Text)
     findings: Mapped[str] = mapped_column(Text)
     remediation: Mapped[str] = mapped_column(Text)
+    references: Mapped[list[str]] = mapped_column(JSONB, default=list)
     disclosure: Mapped[str] = mapped_column(String(180))
     authorized: Mapped[bool] = mapped_column(Boolean, default=False)
     sanitized: Mapped[bool] = mapped_column(Boolean, default=False)

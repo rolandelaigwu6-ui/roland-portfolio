@@ -7,7 +7,14 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 24_000_000
-FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
+FORMAT_MIMES = {
+    "JPEG": {"image/jpeg"},
+    "PNG": {"image/png"},
+    "WEBP": {"image/webp"},
+    "GIF": {"image/gif"},
+    "BMP": {"image/bmp", "image/x-ms-bmp"},
+    "TIFF": {"image/tiff", "image/tif"},
+}
 
 
 def normalize_media(data: bytes, mime: str, certificate: bool = False):
@@ -17,15 +24,18 @@ def normalize_media(data: bytes, mime: str, certificate: bool = False):
         if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]:
             raise ValueError("Invalid certificate PDF")
         return data, mime, None, None
-    if mime not in FORMATS:
-        raise ValueError("Choose a JPEG, PNG or WebP image, or a certificate PDF")
+    if not mime.startswith("image/"):
+        raise ValueError("Choose a supported image, or a certificate PDF")
     try:
         with Image.open(BytesIO(data)) as source:
-            if (
-                source.format != FORMATS[mime]
-                or source.width * source.height > MAX_PIXELS
-            ):
-                raise ValueError("Image format or dimensions are invalid")
+            allowed_mimes = FORMAT_MIMES.get(source.format or "")
+            if not allowed_mimes or mime not in allowed_mimes:
+                raise ValueError("Choose a JPEG, PNG, WebP, GIF, BMP, or TIFF image")
+            if source.width * source.height > MAX_PIXELS:
+                raise ValueError("Image dimensions are too large")
+            # Animated formats are flattened from their first frame for the
+            # portfolio's static, optimized WebP media pipeline.
+            source.seek(0)
             clean = ImageOps.exif_transpose(source)
             clean.thumbnail((2400, 2400))
             mode = "RGBA" if clean.has_transparency_data else "RGB"

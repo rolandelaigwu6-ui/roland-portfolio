@@ -12,7 +12,7 @@ from app.main import create_app
 from app.models.security import AdminSession, AdminUser, AuditLog
 
 PREFIX = "/api/v1/admin"
-ORIGIN = "http://localhost:3000"
+ORIGIN = "http://127.0.0.1:3000"
 
 
 def test_mfa_sessions_csrf_and_recovery(monkeypatch):

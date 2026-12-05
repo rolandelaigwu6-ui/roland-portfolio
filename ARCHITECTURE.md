@@ -25,7 +25,7 @@ UUID primary keys, UTC timestamps, database constraints and indexed foreign keys
 - profile: display name, headline, biography chapters, tagline, portrait, biography photo and contact photo media FKs, contact links, availability optional.
 - clients: name, organization, role, photo FK, consent/public visibility; projects: client nullable FK, title, slug, type, status, summary, role, dates nullable, challenge, approach, features, outcome nullable, links, validated live URL, featured, publish state; project_media and project_skills join tables.
 - experience: project/client optional FK, role, description, dates nullable, order; skills: category, name, optional verified proficiency, icon; achievements: type, issuer, title, date nullable, credential URL/ID nullable, media FK, status.
-- articles and research: slug, title, excerpt, sanitized content, category, tags, cover media, publication date; research additionally scope, methodology, findings, remediation, disclosure status.
+- articles and research: slug, title, excerpt, sanitized content, category, tags, cover media, publication date; articles add editable homepage feature selection and destinations; research additionally scope, methodology, findings, remediation, source references, disclosure status.
 - services: title, description, scope, deliverables, order; media: provider key, MIME, size, dimensions, alt, caption, visibility; messages: name, email, subject, body, read/archive status; settings: approved typed configuration, not secrets.
 
 ## API contract

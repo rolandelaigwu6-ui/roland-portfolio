@@ -183,6 +183,7 @@ class ArticleInput(EditorialInput):
     destinations: list[Destination] = Field(
         default_factory=lambda: ["journal"], max_length=3
     )
+    featured: bool = False
     seo_title: Short | None = None
     seo_description: str | None = Field(default=None, max_length=320)
 
@@ -192,6 +193,7 @@ class ResearchInput(EditorialInput):
     methodology: Body
     findings: Body
     remediation: Body
+    references: list[HttpUrl] = Field(default_factory=list, max_length=50)
     disclosure: Short
     authorized: bool = False
     sanitized: bool = False

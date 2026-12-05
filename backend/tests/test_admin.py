@@ -13,7 +13,7 @@ from app.models.content import Message
 from app.models.security import AdminUser
 
 BASE = "/api/v1/admin"
-ORIGIN = {"Origin": "http://localhost:3000"}
+ORIGIN = {"Origin": "http://127.0.0.1:3000"}
 
 
 def owner_client(app, client, db):
@@ -344,6 +344,7 @@ def test_owner_article_media_and_cv_workflow(monkeypatch, tmp_path):
             "excerpt": "Local test",
             "category": "Verification",
             "author": "Local test",
+            "featured": False,
             "seo_title": "Search title",
             "seo_description": "Search description",
             "destinations": ["engineering", "cybersecurity"],
@@ -385,12 +386,34 @@ def test_owner_article_media_and_cv_workflow(monkeypatch, tmp_path):
         assert publish.status_code == 200, publish.text
         published = client.get(public).json()
         assert published["destinations"] == ["engineering", "cybersecurity"]
+        assert published["featured"] is False
         assert published["seo_title"] == "Search title"
         assert published["blocks"][-1]["caption"] == "Uploaded test image"
         assert published["blocks"][-1]["image"]["alt"] == "Blue fixture"
         assert "media_id" not in published["blocks"][-1]
         assert client.get("/api/v1" + media_path).status_code == 200
         assert client.delete(BASE + media_path, headers=headers).status_code == 409
+
+        featured = client.post(
+            BASE + "/articles",
+            headers=headers,
+            json={
+                "slug": f"feature-conflict-{uuid4().hex}",
+                "title": "Second homepage feature",
+                "excerpt": "An isolated feature validation fixture.",
+                "content": "Content for a temporary validation fixture.",
+                "category": "Verification",
+                "author": "Local test",
+                "destinations": ["journal"],
+                "featured": True,
+            },
+        )
+        assert featured.status_code == 201, featured.text
+        featured_path = BASE + "/articles/" + featured.json()["id"]
+        assert (
+            client.post(featured_path + "/publish", headers=headers).status_code == 409
+        )
+        assert client.delete(featured_path, headers=headers).status_code == 204
 
         swapped = BytesIO()
         Image.new("RGB", (64, 48), "violet").save(swapped, "PNG")

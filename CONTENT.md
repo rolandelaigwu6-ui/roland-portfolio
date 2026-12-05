@@ -34,6 +34,80 @@ NVIT certification earned; certificate currently unavailable, official title/dat
 ## Services
 Proposed offerings based on confirmed focus: frontend development, backend/API development, full-stack web applications, website modernization, authorized penetration testing and vulnerability assessments. No guaranteed outcomes, invented pricing or unsupported expertise. Owner can edit/publish each service.
 
-Journal and security research start with honest empty states; do not invent published articles. Drafts may be created by owner. Research must be authorized, responsibly disclosed and sanitized of secrets/client vulnerabilities. No claim that the portfolio itself is a completed fifth project until actually completed.
+The owner writes and publishes portfolio articles in Studio. The article below was supplied by the owner and is approved for publication in the technical journal and Engineering page, and as the homepage feature. It has no photo cover assigned; use the site’s typographic cover art until the owner selects a media asset. Other articles and all security research remain empty until written and approved by the owner. The scanner project retains its previously approved planned development goals, now editable in Projects. CV content, contact information and the downloadable PDF remain owner-provided.
 
-The owner writes and publishes portfolio articles in Studio. Cybersecurity personal articles, Engineering articles and the technical journal start with no new articles seeded. The scanner project retains its previously approved planned development goals, now editable in Projects. CV content, contact information and the downloadable PDF remain owner-provided.
+## Owner-approved article: The Work Behind the Becoming
+
+The following TOML block is the source content used to initialize this approved article on a fresh database. The same content is editable in the private Studio article editor.
+
+```toml
+slug = "the-work-behind-the-becoming"
+title = "The Work Behind the Becoming"
+excerpt = "An unfinished journey through uncertainty, lost momentum, rediscovery, and the decision to keep building."
+category = "Personal journey"
+tags = ["learning", "problem-solving", "software engineering", "career journey"]
+author = "Roland Elaigwu"
+destinations = ["journal", "engineering"]
+featured = true
+seo_title = "The Work Behind the Becoming | Roland Elaigwu"
+seo_description = "An unfinished journey through uncertainty, lost momentum, rediscovery, and the decision to keep building."
+content = """
+*An unfinished journey through uncertainty, lost momentum, rediscovery, and the decision to keep building.*
+
+I didn't begin my journey into technology with a clear picture of where I would end up.
+
+For a long time, I imagined becoming a veterinary doctor. That was the direction I had in mind. But in 2023, I came across an opportunity that introduced me to something I had barely considered before: cybersecurity. It was connected to a scholarship opportunity, and it changed the direction I thought my life would take.
+
+I enrolled at the New Vision Institution of Technology (NVIT), hoping to study cybersecurity. Unfortunately, the available cybersecurity slots had already been filled. I had to make another choice, and that choice led me to Python programming and frontend development.
+
+## The beginning wasn't the breakthrough
+
+I spent about a year learning programming fundamentals and frontend development. I was introduced to a world where ideas could become things people could actually use.
+
+But learning and building are two different experiences.
+
+After completing my training, I struggled to turn what I knew into consistent practical work. Without enough practice, my confidence gradually faded. I had learned concepts, but I wasn't building enough to make those concepts feel natural.
+
+There was a point when technology started to feel like an unfinished chapter—something I had started with excitement but wasn't sure how to continue.
+
+That period taught me something I still carry: knowing a programming language is not the same as knowing how to solve problems with it.
+
+## Learning to think like an engineer
+
+In 2026, another opportunity came through Learn2Earn.
+
+Getting accepted meant passing a rigorous Piscine selection process. It gave me another chance to approach programming differently.
+
+Under the 01-edu curriculum, I spent approximately six months working with Go. The experience challenged me to move beyond simply learning syntax. I had to break problems into smaller pieces, understand patterns, reason through solutions, and become more deliberate about how I approached code.
+
+It wasn't always comfortable, but that was part of its value.
+
+I began to understand that becoming a better developer is not about memorising more commands. It is about developing the ability to face unfamiliar problems and work through them logically.
+
+## Returning with a different mindset
+
+When the learning path transitioned to TalentNation, I returned to Python with a stronger foundation and a renewed sense of direction.
+
+This time, I wasn't approaching programming as someone simply trying to learn another language. I was approaching it with a better appreciation for problem-solving, structure, and the discipline required to build.
+
+My interests have also continued to expand. I enjoy software engineering, building web applications, exploring backend systems, and understanding how digital products can be made more secure. My work on a web vulnerability scanner reflects that curiosity about what happens beneath a website's interface—not just how it looks, but how it behaves and where it might be vulnerable.
+
+I am still learning. I am still improving my projects. And I know there is a great deal more to understand.
+
+## This is not the finished story
+
+I don't see my journey as a story about someone who figured everything out.
+
+It is about someone who changed direction, struggled to maintain momentum, found another opportunity, and decided to take the work seriously again.
+
+I want to build things that are useful, understand the systems behind them, and develop the technical judgement to create better and more secure software.
+
+There are skills I still need to strengthen, problems I have not solved yet, and projects I have not built.
+
+That is precisely why the journey continues.
+
+**I'm Roland Elaigwu. I build, I investigate, I learn, and I keep going.**
+
+*The work is still in progress. That is the point.*
+"""
+```

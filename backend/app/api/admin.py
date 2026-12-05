@@ -65,6 +65,7 @@ def json_fields(value: BaseModel):
         "credential_url",
         "live_url",
         "blocks",
+        "references",
     ):
         if name in result:
             result[name] = encoded[name]
@@ -122,6 +123,16 @@ def validate_publication(db, resource, item):
             422, "Confirm authorization and sensitive-content review before publishing"
         )
     if resource == "articles":
+        if item.featured and db.scalar(
+            select(m.Article.id)
+            .where(
+                m.Article.featured.is_(True),
+                m.Article.state == "published",
+                m.Article.id != item.id,
+            )
+            .limit(1)
+        ):
+            raise HTTPException(409, "Unfeature the current homepage article first")
         if not item.destinations:
             raise HTTPException(422, "Choose a publication destination")
         if not item.content.strip() and not any(

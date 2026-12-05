@@ -143,6 +143,7 @@ class Editorial(BaseModel):
 class Article(Editorial):
     blocks: list[ArticleBlock]
     destinations: list[Literal["journal", "engineering", "cybersecurity"]]
+    featured: bool
     seo_title: str | None
     seo_description: str | None
 
@@ -152,6 +153,7 @@ class Research(Editorial):
     methodology: str
     findings: str
     remediation: str
+    references: list[str]
     disclosure: str
 
 

@@ -1,16 +1,16 @@
 // Generated from FastAPI OpenAPI by scripts/generate-public-contract.py.
 
 export interface Achievement {
-  certificate: Asset | null;
-  credential_id: string | null;
-  credential_url: string | null;
-  date: string | null;
-  description: string;
-  issuer: string | null;
-  sort_order: number;
-  status: string | null;
   title: string;
   type: "credential" | "milestone";
+  description: string;
+  issuer: string | null;
+  date: string | null;
+  credential_url: string | null;
+  credential_id: string | null;
+  certificate: Asset | null;
+  status: string | null;
+  sort_order: number;
 }
 
 export interface AchievementPage {
@@ -19,28 +19,29 @@ export interface AchievementPage {
 }
 
 export interface Article {
-  author: string;
-  blocks: Array<ArticleBlock>;
-  category: string;
-  content: string;
-  cover: Asset | null;
-  date: string | null;
-  destinations: Array<"journal" | "engineering" | "cybersecurity">;
-  excerpt: string;
-  seo_description: string | null;
-  seo_title: string | null;
   slug: string;
-  sort_order: number;
-  tags: Array<string>;
   title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  tags: Array<string>;
+  author: string;
+  date: string | null;
+  cover: Asset | null;
+  sort_order: number;
+  blocks: Array<ArticleBlock>;
+  destinations: Array<"journal" | "engineering" | "cybersecurity">;
+  featured: boolean;
+  seo_title: string | null;
+  seo_description: string | null;
 }
 
 export interface ArticleBlock {
-  caption: string;
-  image: Asset | null;
   kind: "paragraph" | "heading" | "subheading" | "bullets" | "numbered" | "code" | "image" | "markdown";
-  language: string;
   text: string;
+  language: string;
+  image: Asset | null;
+  caption: string;
 }
 
 export interface ArticlePage {
@@ -49,27 +50,27 @@ export interface ArticlePage {
 }
 
 export interface Asset {
+  url: string;
   alt: string;
   caption: string;
+  width: number | null;
   height: number | null;
   mime: string;
   responsive_widths: Array<number>;
-  url: string;
-  width: number | null;
 }
 
 export interface Client {
   name: string;
   organization: string | null;
-  photo: Asset | null;
   role: string | null;
+  photo: Asset | null;
 }
 
 export interface ContactInput {
-  email: string;
-  message: string;
   name: string;
+  email: string;
   subject: string;
+  message: string;
   website?: string;
 }
 
@@ -78,13 +79,13 @@ export interface ContactReceipt {
 }
 
 export interface Experience {
-  client: Client | null;
-  description: string;
-  end_date: string | null;
-  project: ProjectReference | null;
   role: string;
-  sort_order: number;
+  description: string;
   start_date: string | null;
+  end_date: string | null;
+  client: Client | null;
+  project: ProjectReference | null;
+  sort_order: number;
 }
 
 export interface ExperiencePage {
@@ -93,46 +94,46 @@ export interface ExperiencePage {
 }
 
 export interface Profile {
-  availability: string | null;
-  biography: Array<string>;
-  biography_photo: Asset | null;
-  contact_links: Record<string, string>;
-  contact_photo: Asset | null;
-  cv: Asset | null;
-  education: Array<string>;
-  headline: string;
-  journey_photo: Asset | null;
   name: string;
-  portrait: Asset | null;
-  professional_summary: string | null;
+  headline: string;
+  tagline: string;
   public_email: string | null;
   public_phone: string | null;
+  professional_summary: string | null;
+  education: Array<string>;
+  cv: Asset | null;
+  biography: Array<string>;
+  contact_links: Record<string, string>;
+  availability: string | null;
+  biography_photo: Asset | null;
+  journey_photo: Asset | null;
+  contact_photo: Asset | null;
+  portrait: Asset | null;
   sort_order: number;
-  tagline: string;
 }
 
 export interface Project {
-  approach: string | null;
-  challenge: string | null;
-  client: Client | null;
-  end_date: string | null;
-  featured: boolean;
-  features: Array<string>;
-  links: Record<string, string>;
-  live_url: string | null;
-  outcome: string | null;
-  roadmap: Array<string>;
-  role: string | null;
-  scope: string;
-  screenshots: Array<Asset>;
   slug: string;
-  sort_order: number;
-  stack: Array<string>;
-  start_date: string | null;
-  status: string | null;
-  summary: string;
   title: string;
   type: "client" | "personal" | "security";
+  status: string | null;
+  summary: string;
+  scope: string;
+  role: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  challenge: string | null;
+  approach: string | null;
+  features: Array<string>;
+  outcome: string | null;
+  links: Record<string, string>;
+  roadmap: Array<string>;
+  live_url: string | null;
+  featured: boolean;
+  client: Client | null;
+  screenshots: Array<Asset>;
+  stack: Array<string>;
+  sort_order: number;
 }
 
 export interface ProjectPage {
@@ -146,21 +147,22 @@ export interface ProjectReference {
 }
 
 export interface Research {
-  author: string;
-  category: string;
-  content: string;
-  cover: Asset | null;
-  date: string | null;
-  disclosure: string;
-  excerpt: string;
-  findings: string;
-  methodology: string;
-  remediation: string;
-  scope: string;
   slug: string;
-  sort_order: number;
-  tags: Array<string>;
   title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  tags: Array<string>;
+  author: string;
+  date: string | null;
+  cover: Asset | null;
+  sort_order: number;
+  scope: string;
+  methodology: string;
+  findings: string;
+  remediation: string;
+  references: Array<string>;
+  disclosure: string;
 }
 
 export interface ResearchPage {
@@ -169,12 +171,12 @@ export interface ResearchPage {
 }
 
 export interface Service {
-  cta: string | null;
-  deliverables: string;
+  title: string;
   description: string | null;
   scope: string;
+  deliverables: string;
+  cta: string | null;
   sort_order: number;
-  title: string;
 }
 
 export interface ServicePage {
@@ -184,19 +186,19 @@ export interface ServicePage {
 
 export interface Settings {
   brand_asset?: Asset | null;
-  contact_enabled: boolean;
-  navigation?: Array<string>;
-  seo_description?: string | null;
   seo_title?: string | null;
+  seo_description?: string | null;
   social_links?: Record<string, string>;
+  navigation?: Array<string>;
   theme?: "dark" | "light";
+  contact_enabled: boolean;
 }
 
 export interface Skill {
   category: string;
-  icon: string | null;
   name: string;
   proficiency: string | null;
+  icon: string | null;
   sort_order: number;
 }
 

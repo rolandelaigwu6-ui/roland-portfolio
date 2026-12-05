@@ -161,7 +161,8 @@ export function MediaStudio() {
     <form key={replacement?.id ?? "upload"} className="studio-form studio-section" onChange={() => setPendingFile(true)} onSubmit={upload}>
       <h2>{replacement ? "Replace file" : "Upload media"}</h2>
       {replacement && <p>{replacement.alt || replacement.caption || replacement.id}. The replacement will be private until approved.</p>}
-      <label>File<input name="file" type="file" accept={replacement?.mime === "application/pdf" ? "application/pdf" : replacement ? "image/jpeg,image/png,image/webp" : "image/jpeg,image/png,image/webp,application/pdf"} required /></label>
+      <label>Choose a file from your device<input name="file" type="file" accept={replacement?.mime === "application/pdf" ? "application/pdf" : replacement ? "image/*" : "image/*,application/pdf"} required /></label>
+      <p className="studio-hint">Images are optimized to WebP after upload. Supported image formats: JPEG, PNG, WebP, GIF, BMP, and TIFF. Upload PDFs only in the Certificates or CV PDFs category.</p>
       {!replacement && <>
         <label>Category<select name="category">{Object.entries(mediaCategories).map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select></label>
         <label>Alt text<input name="alt" maxLength={240} /></label><label>Caption<input name="caption" maxLength={500} /></label>

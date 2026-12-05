@@ -1,4 +1,7 @@
 import json
+import re
+import tomllib
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sqlalchemy import create_engine, select
@@ -8,11 +11,25 @@ from app.core.config import Settings
 from app.models import content as m
 from app.schemas.content import (
     AchievementInput,
+    ArticleInput,
     ProfileInput,
     ProjectInput,
     ServiceInput,
     SkillInput,
 )
+
+
+def approved_articles():
+    content_path = Path(__file__).resolve().parents[3] / "CONTENT.md"
+    content_source = content_path.read_text(encoding="utf-8")
+    article_block = re.search(
+        r"## Owner-approved article: The Work Behind the Becoming\s+.*?```toml\s+(.*?)\s+```",
+        content_source,
+        re.DOTALL,
+    )
+    if not article_block:
+        raise ValueError("The owner-approved article is missing from CONTENT.md")
+    return [ArticleInput.model_validate(tomllib.loads(article_block[1]))]
 
 
 def seed(db: Session):
@@ -74,6 +91,10 @@ def seed(db: Session):
         for index, values in enumerate(source[key]):
             data = schema.model_validate({**values, "sort_order": index})
             db.add(model(**data.model_dump(), state="published"))
+    for article_data in approved_articles():
+        values = article_data.model_dump()
+        values["date"] = article_data.date or datetime.now(UTC).date()
+        db.add(m.Article(**values, state="published"))
     db.commit()
 
 

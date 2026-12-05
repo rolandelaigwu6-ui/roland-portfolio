@@ -112,3 +112,29 @@ The owner confirmed that all four profile images depict Roland. Added `profile/i
 - Applied Alembic revisions `819d677c3da2`, `54e631dba01a`, and `090b45a66d91` locally and checked a fresh disposable database with no schema drift. Ten backend tests passed, including authorization, private import and deduplication, optimized media, replacement, draft and image privacy, publish/unpublish, profile contact and education fields, brand attachment, and an approved CV PDF served as a download. The existing Starlette TestClient transport deprecation warning remains. Frontend lint, type checking, and two frontend tests passed.
 - Chromium passed a full Studio workflow on a compiled Next.js build, including MFA, owner upload, draft editing, formatted preview, embedded image, SEO metadata, appearance on the three selected pages, unpublish and 404, as well as project/research/contact regression checks. Verification used disposable records and a separate database.
 - The final production build and full Chromium workflow passed again after the public contact and optional brand fields were added. The disposable preview servers were stopped afterward. The owner-supplied CV PDF, final standalone brand asset and owner-written articles remain pending. The upload, replacement and download verification used local storage.
+
+### Admin media picker refinement
+
+- Made the media upload label explicit that it opens the device file picker, and changed its browser filter to include local images broadly. Common JPEG, PNG, WebP, GIF, BMP, and TIFF raster uploads are decoded, validated, bounded by byte and pixel limits, stripped of metadata, and optimized to WebP. Animated formats are flattened to their first frame. SVG remains rejected; PDFs remain restricted to the certificate/CV categories.
+- Verification: seven media normalization tests passed, including each supported raster format and SVG/MIME mismatch rejection. Ruff check/format, frontend strict typecheck, and frontend lint passed. Manual device picker behavior remains to be confirmed in the owner's browser.
+
+## Complete website experience upgrade
+
+### Phase 1 — audit
+
+- Re-audited all 13 public patterns: `/`, `/about`, `/engineering`, `/cybersecurity`, `/projects`, `/projects/[slug]`, `/experience`, `/achievements`, `/services`, `/journal`, `/journal/[slug]`, `/cybersecurity/[slug]`, and `/contact`.
+- Re-audited all 15 Studio patterns: `/admin/login`, `/admin/dashboard`, `/admin/profile`, `/admin/projects`, `/admin/experience`, `/admin/clients`, `/admin/skills`, `/admin/achievements`, `/admin/articles`, `/admin/research`, `/admin/services`, `/admin/media`, `/admin/messages`, `/admin/settings`, and `/admin/security`.
+- Existing route-specific editorial layouts, dark RE tokens, motion, database-backed records and protected Studio flows were in place. The audit found the homepage did not query articles, the journal omitted featured metadata and reading time, research had no reference field, and experience/achievement empty states could distinguish learning and credentials more clearly.
+
+### Phases 2–5 — design, public pages, Studio and supplied article
+
+- Preserved the existing visual system and route-specific compositions; added the article cover treatment, editorial metadata, responsive journal feature/archive presentation, and engineering-practice layout.
+- Homepage now queries published articles, selects the article explicitly marked Featured, presents its excerpt, author, publication date and computed reading time, and keeps selected project panels to two. If no approved cover is assigned, it uses typographic RE artwork rather than assigning an owner photograph.
+- Reworked Experience into distinct client, independent-project and structured-learning sections. Achievements and Services now show intentional empty states. Journal details include reading time, date, back navigation and related articles. Security research details include author/date, related research and optional source links.
+- Added the article Featured control to Studio and a database rule allowing only one published homepage feature. Added validated, owner-editable HTTP(S) references to research records. Applied migrations `3012d15bca61` and `48f3d857be61`; `alembic check` reports no drift.
+- Added the complete owner-provided article to `CONTENT.md` and fresh-database seed data. The local CMS record `the-work-behind-the-becoming` is published, featured, available in Journal and Engineering, dated 2026-12-04, and has no photograph assigned. Its body, excerpt, metadata and destination selection are editable through Studio.
+
+### Phase 6 — verification
+
+- Pending viewport and accessibility browser run against the live development server. API route smoke, frontend checks, migration checks, and isolated media/content-schema tests have been recorded during this refinement.
+- Owner review remains needed for choosing an actual cover photograph. No unprovided research, references, achievements or article content were added.

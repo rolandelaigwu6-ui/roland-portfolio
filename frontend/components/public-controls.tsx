@@ -1,12 +1,12 @@
 "use client";
 
 import { isPersonal } from "../lib/project-categories";
-import Link from "next/link";
 import { motion } from "motion/react";
 import { useState, type FormEvent } from "react";
 import type { Article, ContactInput, Project } from "../lib/public-contract";
 import { ProjectPanel } from "./public-ui";
 import { useReduced } from "./public-motion";
+import { ArticleFeature } from "./article-feature";
 
 const systems = [
   ["Frontend", "The interface accepts input, calls the API and shows the result."],
@@ -32,9 +32,9 @@ export function JournalFilter({ articles }: { articles: Article[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const categories = [...new Set(articles.map(article => article.category))];
-  const visible = articles.filter(article => (!category || article.category === category) && `${article.title} ${article.excerpt}`.toLowerCase().includes(query.trim().toLowerCase()));
-  if (!articles.length) return <p className="empty">No articles have been published yet.</p>;
-  return <><div className="journal-filters"><label>Search articles<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label><label>Category<select value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label></div>{visible.length ? <ul className="journal-list">{visible.map(article => <li key={article.slug}><p className="eyebrow">{article.category}</p><h2><Link href={`/journal/${article.slug}`}>{article.title}</Link></h2><p>{article.excerpt}</p></li>)}</ul> : <p className="empty" role="status">No matching articles.</p>}</>;
+  const visible = articles.filter(article => (!category || article.category === category) && `${article.title} ${article.excerpt} ${article.tags.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()));
+  if (!articles.length) return <p className="empty">No other articles have been published yet. New writing will appear here when it is ready.</p>;
+  return <><div className="journal-filters"><label>Search articles<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label><label>Category<select value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label></div>{visible.length ? <ul className="journal-list">{visible.map(article => <li key={article.slug}><ArticleFeature article={article} label="Article" compact /></li>)}</ul> : <p className="empty" role="status">No matching articles.</p>}</>;
 }
 
 export function ContactForm() {

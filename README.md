@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The API readiness endpoint is `http://127.0.0.1:8000/api/v1/health`. If changing hosts or ports, set exact `PUBLIC_ORIGIN` on both services and set `API_INTERNAL_URL` on Next.js. Local environment variables for Next.js can be exported or placed in `frontend/.env.local`.
+Open `http://127.0.0.1:3000`. The API readiness endpoint is `http://127.0.0.1:8000/api/v1/health`. If changing hosts or ports, set exact `PUBLIC_ORIGIN` on both services and set `API_INTERNAL_URL` on Next.js. Local environment variables for Next.js can be exported or placed in `frontend/.env.local`.
 
 The optional full-stack Compose profile starts all three services with `docker compose --profile app up --build --wait`. If the database user, password, or database name changes, update both DSNs in `.env`.
 
@@ -55,7 +55,7 @@ Start the API and frontend in separate terminals from the repository root.
 npm --prefix frontend run dev -- --hostname 127.0.0.1
 ```
 
-Open `http://localhost:3000`. Plain `npm run dev` runs from `frontend/`, where the project's `package.json` lives.
+Open `http://127.0.0.1:3000`. Plain `npm run dev` runs from `frontend/`, where the project's `package.json` lives.
 
 ## Bootstrap the owner
 
